@@ -1,0 +1,86 @@
+:root {
+  --colore-crema: #fff8ec;
+  --colore-rosso: #8f2d24;
+  --colore-testo: #28231f;
+  --colore-bianco: #ffffff;
+  --font-principale: Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--colore-crema);
+  color: var(--colore-testo);
+  font-family: var(--font-principale);
+  line-height: 1.6;
+}
+
+header,
+nav,
+main {
+  width: min(100% - 2rem, 1100px);
+  margin-inline: auto;
+}
+
+header {
+  padding-block: 2rem 1rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  color: var(--colore-rosso);
+}
+
+nav {
+  border-block: 2px solid var(--colore-rosso);
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.75rem 0;
+  list-style: none;
+}
+
+nav a {
+  color: var(--colore-rosso);
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration-thickness: 3px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--colore-rosso);
+  outline-offset: 4px;
+}
+
+main {
+  padding-block: 1rem 3rem;
+}
+
+article,
+#stato-locali,
+#stato-meteo {
+  margin-block: 1rem;
+  padding: 1rem;
+  background-color: var(--colore-bianco);
+  border-left: 4px solid var(--colore-rosso);
+}
+
+@media (max-width: 500px) {
+  nav ul {
+    gap: 0.5rem 1rem;
+  }
+}
