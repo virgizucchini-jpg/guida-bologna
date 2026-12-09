@@ -2,10 +2,30 @@ const URL_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ6pHT06m_2bpO4
 const stato = document.querySelector("#stato-locali");
 const elenco = document.querySelector("#elenco-locali-dati");
 
-function mostraErrore() {
-  stato.textContent = "Non è stato possibile caricare i locali. Riprova più tardi.";
-}
+function mostraErrore() function creaScheda(locale) {
+  const scheda = document.createElement("article");
 
+  const titolo = document.createElement("h3");
+  titolo.textContent = locale.nome || "Locale senza nome";
+
+  const dettagli = document.createElement("p");
+  dettagli.textContent = [
+    locale.categoria,
+    locale.zona,
+    locale.fascia_prezzo
+  ].filter(Boolean).join(" · ");
+
+  const descrizione = document.createElement("p");
+  descrizione.textContent = locale.descrizione || "";
+
+  const fonte = document.createElement("p");
+  const testoFonte = document.createElement("small");
+  testoFonte.textContent = locale.fonte ? "Fonte: " + locale.fonte : "";
+  fonte.append(testoFonte);
+
+  scheda.append(titolo, dettagli, descrizione, fonte);
+  elenco.append(scheda);
+}
 function creaScheda(locale) {
   const scheda = document.createElement("article");
 
