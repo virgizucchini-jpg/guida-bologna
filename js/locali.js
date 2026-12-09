@@ -1,31 +1,12 @@
 const URL_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ6pHT06m_2bpO4d7CNA3SImU4yN0kw9gcm7M85k9Yu8CiWiO2U9wzJLjb7qFH30fxeZYmCya9Ecjma/pub?gid=0&single=true&output=csv";
+
 const stato = document.querySelector("#stato-locali");
 const elenco = document.querySelector("#elenco-locali-dati");
 
-function mostraErrore() function creaScheda(locale) {
-  const scheda = document.createElement("article");
-
-  const titolo = document.createElement("h3");
-  titolo.textContent = locale.nome || "Locale senza nome";
-
-  const dettagli = document.createElement("p");
-  dettagli.textContent = [
-    locale.categoria,
-    locale.zona,
-    locale.fascia_prezzo
-  ].filter(Boolean).join(" · ");
-
-  const descrizione = document.createElement("p");
-  descrizione.textContent = locale.descrizione || "";
-
-  const fonte = document.createElement("p");
-  const testoFonte = document.createElement("small");
-  testoFonte.textContent = locale.fonte ? "Fonte: " + locale.fonte : "";
-  fonte.append(testoFonte);
-
-  scheda.append(titolo, dettagli, descrizione, fonte);
-  elenco.append(scheda);
+function mostraErrore() {
+  stato.textContent = "Non è stato possibile caricare i locali. Riprova più tardi.";
 }
+
 function creaScheda(locale) {
   const scheda = document.createElement("article");
 
@@ -36,17 +17,25 @@ function creaScheda(locale) {
   dettagli.textContent = [
     locale.categoria,
     locale.zona,
-    locale.fascia_prezzo
+    locale.fascia_prezzo,
+    locale.indirizzo
   ].filter(Boolean).join(" · ");
 
   const descrizione = document.createElement("p");
   descrizione.textContent = locale.descrizione || "";
 
   scheda.append(titolo, dettagli, descrizione);
+
+  if (locale.fonte && locale.fonte.trim()) {
+    const fonte = document.createElement("p");
+    fonte.textContent = "Fonte: " + locale.fonte.trim();
+    scheda.append(fonte);
+  }
+
   elenco.append(scheda);
 }
 
-if (!URL_CSV.startsWith("http")) {
+if (!URL_CSV.startsWith("https://")) {
   mostraErrore();
 } else {
   stato.textContent = "Caricamento dei locali…";
