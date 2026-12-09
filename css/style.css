@@ -1,10 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap');
+
 :root {
   --colore-crema: #fff8ec;
   --colore-rosso: #8f2d24;
   --colore-testo: #28231f;
   --colore-bianco: #ffffff;
- --font-principale: 'Lora', Georgia, serif;
+  --font-principale: 'Lora', Georgia, serif;
+}
 
 * {
   box-sizing: border-box;
@@ -77,6 +79,22 @@ article,
   padding: 1rem;
   background-color: var(--colore-bianco);
   border-left: 4px solid var(--colore-rosso);
+}
+
+figure {
+  max-width: 100%;
+  margin: 1rem 0;
+}
+
+figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
 }
 
 @media (max-width: 500px) {
