@@ -1,10 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap');
 :root {
   --colore-crema: #fff8ec;
   --colore-rosso: #8f2d24;
   --colore-testo: #28231f;
   --colore-bianco: #ffffff;
-  --font-principale: Arial, sans-serif;
-}
+ --font-principale: 'Lora', Georgia, serif;
 
 * {
   box-sizing: border-box;
