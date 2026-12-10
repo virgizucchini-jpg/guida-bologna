@@ -1,5 +1,8 @@
 const URL_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ6pHT06m_2bpO4d7CNA3SImU4yN0kw9gcm7M85k9Yu8CiWiO2U9wzJLjb7qFH30fxeZYmCya9Ecjma/pub?gid=0&single=true&output=csv";
 
+const URL_FOTO_051 =
+  "https://virgizucchini-jpg.github.io/guida-bologna/immagini/051-osteria.jpg";
+
 const stato = document.querySelector("#stato-locali");
 const elenco = document.querySelector("#elenco-locali-dati");
 
@@ -10,8 +13,9 @@ function mostraErrore() {
 function creaScheda(locale) {
   const scheda = document.createElement("article");
 
+  const nomeLocale = (locale.nome || "").trim();
   const titolo = document.createElement("h3");
-  titolo.textContent = locale.nome || "Locale senza nome";
+  titolo.textContent = nomeLocale || "Locale senza nome";
 
   const dettagli = document.createElement("p");
   dettagli.textContent = [
@@ -19,18 +23,25 @@ function creaScheda(locale) {
     locale.zona,
     locale.fascia_prezzo,
     locale.indirizzo
-  ].filter(Boolean).join(" · ");
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   scheda.append(titolo, dettagli);
 
-  const percorsoImmagine = (locale.immagine || "").trim();
+  // Usa il link diretto per 051 Osteria Emiliana.
+  const immagineLocale =
+    nomeLocale.toLocaleLowerCase("it-IT") === "051 osteria emiliana"
+      ? URL_FOTO_051
+      : (locale.immagine || "").trim();
 
-  if (percorsoImmagine) {
+  if (immagineLocale) {
     const figura = document.createElement("figure");
     const immagine = document.createElement("img");
 
-    immagine.src = percorsoImmagine;
-    immagine.alt = (locale.alt_immagine || locale.nome || "Foto del locale").trim();
+    immagine.src = immagineLocale;
+    immagine.alt =
+      (locale.alt_immagine || `Foto di ${nomeLocale || "un locale"}`).trim();
     immagine.loading = "lazy";
     immagine.decoding = "async";
 
@@ -77,7 +88,9 @@ function creaScheda(locale) {
   elenco.append(scheda);
 }
 
-if (!URL_CSV.startsWith("https://")) {
+if (!stato || !elenco) {
+  console.error("Non trovo gli elementi #stato-locali o #elenco-locali-dati.");
+} else if (!URL_CSV.startsWith("https://")) {
   mostraErrore();
 } else {
   stato.textContent = "Caricamento dei locali…";
