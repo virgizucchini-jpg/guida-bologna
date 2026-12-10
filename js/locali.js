@@ -21,14 +21,56 @@ function creaScheda(locale) {
     locale.indirizzo
   ].filter(Boolean).join(" · ");
 
+  scheda.append(titolo, dettagli);
+
+  const percorsoImmagine = (locale.immagine || "").trim();
+
+  if (percorsoImmagine) {
+    const figura = document.createElement("figure");
+    const immagine = document.createElement("img");
+
+    immagine.src = percorsoImmagine;
+    immagine.alt = (locale.alt_immagine || locale.nome || "Foto del locale").trim();
+    immagine.loading = "lazy";
+    immagine.decoding = "async";
+
+    immagine.addEventListener("error", function () {
+      figura.remove();
+    });
+
+    figura.append(immagine);
+
+    const creditoTesto = (locale.credito_immagine || "").trim();
+
+    if (creditoTesto) {
+      const didascalia = document.createElement("figcaption");
+      didascalia.textContent = creditoTesto;
+      figura.append(didascalia);
+    }
+
+    scheda.append(figura);
+  }
+
   const descrizione = document.createElement("p");
   descrizione.textContent = locale.descrizione || "";
+  scheda.append(descrizione);
 
-  scheda.append(titolo, dettagli, descrizione);
+  const fonteTesto = (locale.fonte || "").trim();
 
-  if (locale.fonte && locale.fonte.trim()) {
+  if (fonteTesto) {
     const fonte = document.createElement("p");
-    fonte.textContent = "Fonte: " + locale.fonte.trim();
+
+    if (fonteTesto.startsWith("https://")) {
+      const link = document.createElement("a");
+      link.href = fonteTesto;
+      link.textContent = "Consulta la fonte";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      fonte.append("Fonte: ", link);
+    } else {
+      fonte.textContent = "Fonte: " + fonteTesto;
+    }
+
     scheda.append(fonte);
   }
 
@@ -46,6 +88,8 @@ if (!URL_CSV.startsWith("https://")) {
     skipEmptyLines: true,
 
     complete: function (risultato) {
+      elenco.replaceChildren();
+
       const locali = risultato.data.filter(function (riga) {
         return riga.nome && riga.nome.trim() !== "";
       });
