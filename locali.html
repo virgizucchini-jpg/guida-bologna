@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Scopri una selezione di locali dove assaggiare Bologna.">
+  <meta
+    name="description"
+    content="Scopri una selezione di locali dove assaggiare Bologna."
+  >
   <title>Locali — Bologna a tavola</title>
 
   <link rel="stylesheet" href="css/style.css">
@@ -56,25 +59,6 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-
-  <script>
-    const contenitoreMappa = document.getElementById("mappa-locali");
-
-    if (contenitoreMappa && window.L) {
-      window.mappaLocali = L.map(contenitoreMappa).setView(
-        [44.49389, 11.34278],
-        14
-      );
-
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: "&copy; OpenStreetMap contributors"
-      }).addTo(window.mappaLocali);
-    } else if (contenitoreMappa) {
-      contenitoreMappa.textContent =
-        "La mappa non è disponibile. Controlla la connessione e ricarica la pagina.";
-    }
-  </script>
-
   <script src="js/locali.js"></script>
 </body>
 </html>
