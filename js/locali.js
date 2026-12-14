@@ -142,12 +142,36 @@ function aggiungiMarker(mappa, locale) {
     return null;
   }
 
-  const marker = L.circleMarker([latitudine, longitudine], {
-    radius: 8,
-    color: "#ffffff",
-    weight: 2,
-    fillColor: "#8f2d24",
-    fillOpacity: 1
+  const iconaBordeaux = L.divIcon({
+    className: "",
+    html: `
+      <div style="
+        width: 26px;
+        height: 26px;
+        box-sizing: border-box;
+        background: #8f2d24;
+        border: 2px solid #ffffff;
+        border-radius: 50% 50% 50% 0;
+        transform: rotate(-45deg);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+      ">
+        <span style="
+          display: block;
+          width: 8px;
+          height: 8px;
+          margin: 7px;
+          background: #ffffff;
+          border-radius: 50%;
+        "></span>
+      </div>
+    `,
+    iconSize: [26, 26],
+    iconAnchor: [13, 26],
+    popupAnchor: [0, -24]
+  });
+
+  const marker = L.marker([latitudine, longitudine], {
+    icon: iconaBordeaux
   }).addTo(mappa);
 
   const popup = document.createElement("div");
