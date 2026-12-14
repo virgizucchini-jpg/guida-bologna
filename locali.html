@@ -3,8 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Scopri una selezione di locali dove assaggiare Bologna.">
   <title>Locali — Bologna a tavola</title>
+
   <link rel="stylesheet" href="css/style.css">
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  >
 </head>
 <body>
   <header>
@@ -16,24 +24,57 @@
     <ul>
       <li><a href="index.html">Home</a></li>
       <li><a href="piatti.html">Piatti</a></li>
-      <li><a href="locali.html">Locali</a></li>
+      <li><a href="locali.html" aria-current="page">Locali</a></li>
       <li><a href="esplora.html">Esplora</a></li>
     </ul>
   </nav>
 
   <main>
-    <section aria-labelledby="elenco-locali">
-      <h2 id="elenco-locali">La selezione della guida</h2>
-      <p>In questa sezione caricheremo un elenco di locali da una tabella dati.</p>
+    <section aria-labelledby="titolo-elenco">
+      <h2 id="titolo-elenco">La selezione della guida</h2>
 
       <div id="stato-locali" role="status" aria-live="polite">
-        La sezione dei locali sarà disponibile dopo aver collegato i dati.
+        Caricamento dei locali…
       </div>
 
       <div id="elenco-locali-dati"></div>
     </section>
+
+    <section aria-labelledby="titolo-mappa">
+      <h2 id="titolo-mappa">I locali sulla mappa</h2>
+      <div
+        id="mappa-locali"
+        role="region"
+        aria-label="Mappa dei locali di Bologna"
+      ></div>
+    </section>
   </main>
-<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-<script src="js/locali.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <script>
+    const contenitoreMappa = document.getElementById("mappa-locali");
+
+    if (contenitoreMappa && window.L) {
+      window.mappaLocali = L.map(contenitoreMappa).setView(
+        [44.49389, 11.34278],
+        14
+      );
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors"
+      }).addTo(window.mappaLocali);
+    } else if (contenitoreMappa) {
+      contenitoreMappa.textContent =
+        "La mappa non è disponibile. Controlla la connessione e ricarica la pagina.";
+    }
+  </script>
+
+  <script src="js/locali.js"></script>
 </body>
 </html>
