@@ -142,3 +142,236 @@ figcaption {
     height: 350px;
   }
 }
+.scheda-meteo {
+  max-width: 560px;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  color: var(--colore-testo);
+  background: var(--colore-bianco);
+  border: 1px solid rgba(143, 45, 36, 0.18);
+  border-top: 5px solid var(--colore-rosso);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(40, 35, 31, 0.1);
+}
+
+.meteo-intestazione {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.meteo-icona {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.meteo-intestazione h3 {
+  margin: 0;
+  font-family: var(--font-principale);
+  font-size: 1.4rem;
+}
+
+.meteo-condizioni {
+  margin: 0.35rem 0 0;
+}
+
+.meteo-temperatura {
+  margin: 0 0 0 auto;
+  color: var(--colore-rosso);
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.meteo-dettagli {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.meteo-dettaglio {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.8rem;
+  background: var(--colore-crema);
+  border-radius: 8px;
+}
+
+.meteo-etichetta {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 480px) {
+  .scheda-meteo {
+    padding: 1rem;
+  }
+
+  .meteo-intestazione {
+    gap: 0.65rem;
+  }
+
+  .meteo-icona {
+    font-size: 2.7rem;
+  }
+
+  .meteo-dettagli {
+    gap: 0.5rem;
+  }
+
+  .meteo-dettaglio {
+    padding: 0.65rem 0.5rem;
+  }
+}
+.benvenuto {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 2rem;
+  align-items: center;
+  max-width: 1100px;
+  margin: 2rem auto;
+}
+
+.benvenuto-testo {
+  padding: 1rem;
+}
+
+.soprattitolo {
+  color: var(--colore-rosso);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.benvenuto-testo h2 {
+  margin-top: 0.4rem;
+  font-family: var(--font-principale);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.pulsante {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.8rem 1.2rem;
+  color: var(--colore-bianco);
+  background: var(--colore-rosso);
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.pulsante:hover {
+  text-decoration: underline;
+}
+
+.immagine-bologna {
+  margin: 0;
+}
+
+.immagine-bologna img {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.immagine-bologna figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.scopri-sezioni {
+  max-width: 1100px;
+  margin: 3rem auto;
+}
+
+.griglia-home {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.riquadro-home {
+  padding: 1.25rem;
+  background: var(--colore-bianco);
+  border-top: 4px solid var(--colore-rosso);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(40, 35, 31, 0.08);
+}
+
+.riquadro-home h3 {
+  margin-top: 0;
+  font-family: var(--font-principale);
+}
+
+.riquadro-home a {
+  color: var(--colore-rosso);
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .benvenuto {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .benvenuto-testo {
+    padding: 0.5rem 0;
+  }
+
+  .griglia-home {
+    grid-template-columns: 1fr;
+  }
+
+  .benvenuto,
+  .scopri-sezioni {
+    margin: 1.5rem auto;
+  }
+}
+.idee-esplora {
+  max-width: 1100px;
+  margin: 3rem auto;
+}
+
+.introduzione-esplora {
+  max-width: 650px;
+}
+
+.griglia-esplora {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.riquadro-esplora {
+  padding: 1.25rem;
+  background: var(--colore-bianco);
+  border-top: 4px solid var(--colore-rosso);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(40, 35, 31, 0.08);
+}
+
+.icona-esplora {
+  font-size: 2rem;
+}
+
+.riquadro-esplora h3 {
+  font-family: var(--font-principale);
+}
+
+.riquadro-esplora a {
+  color: var(--colore-rosso);
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .idee-esplora {
+    margin: 2rem auto;
+  }
+
+  .griglia-esplora {
+    grid-template-columns: 1fr;
+  }
+}

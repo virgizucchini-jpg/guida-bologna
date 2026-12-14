@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Esplora Bologna — Bologna a tavola</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/meteo.js" defer></script>
 </head>
 <body>
   <header>
@@ -17,19 +18,65 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="piatti.html">Piatti</a></li>
       <li><a href="locali.html">Locali</a></li>
-      <li><a href="esplora.html">Esplora</a></li>
+      <li><a href="esplora.html" aria-current="page">Esplora</a></li>
     </ul>
   </nav>
 
   <main>
     <section aria-labelledby="meteo-titolo">
       <h2 id="meteo-titolo">Meteo a Bologna</h2>
-      <p>Qui aggiungeremo le informazioni meteo da un servizio esterno.</p>
-
       <div id="stato-meteo" role="status" aria-live="polite">
-        Il meteo non è ancora caricato.
+        Caricamento del meteo…
       </div>
+      <div id="dati-meteo"></div>
     </section>
+    <section class="idee-esplora" aria-labelledby="idee-titolo">
+  <h2 id="idee-titolo">Idee per esplorare Bologna</h2>
+  <p class="introduzione-esplora">
+    Una passeggiata, una sosta al mercato e qualcosa di buono:
+    ecco qualche spunto per la giornata.
+  </p>
+
+  <div class="griglia-esplora">
+    <article class="riquadro-esplora">
+      <span class="icona-esplora" aria-hidden="true">🏛️</span>
+      <h3>Una passeggiata sotto i portici</h3>
+      <p>
+        I portici sono uno dei simboli della città e fanno parte
+        del Patrimonio Mondiale UNESCO.
+      </p>
+      <a
+        href="https://portici.comune.bologna.it/en"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Scopri i portici</a>
+    </article>
+
+    <article class="riquadro-esplora">
+      <span class="icona-esplora" aria-hidden="true">🥕</span>
+      <h3>Una sosta al Mercato delle Erbe</h3>
+      <p>
+        Un mercato coperto nel centro di Bologna, con banchi
+        di prodotti e locali dove fermarsi a mangiare.
+      </p>
+      <a
+        href="https://www.italia.it/en/emilia-romagna/bologna/mercato-delle-erbe"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Scopri il mercato</a>
+    </article>
+
+    <article class="riquadro-esplora">
+      <span class="icona-esplora" aria-hidden="true">🍝</span>
+      <h3>Alla scoperta dei sapori</h3>
+      <p>
+        Cerca nella guida i piatti tipici e i locali da provare
+        durante la tua visita.
+      </p>
+      <a href="piatti.html">Vai ai piatti</a>
+    </article>
+  </div>
+</section>
   </main>
 </body>
 </html>
