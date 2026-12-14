@@ -142,7 +142,13 @@ function aggiungiMarker(mappa, locale) {
     return null;
   }
 
-  const marker = L.marker([latitudine, longitudine]).addTo(mappa);
+  const marker = L.circleMarker([latitudine, longitudine], {
+    radius: 8,
+    color: "#ffffff",
+    weight: 2,
+    fillColor: "#8f2d24",
+    fillOpacity: 1
+  }).addTo(mappa);
 
   const popup = document.createElement("div");
   const nome = document.createElement("strong");
